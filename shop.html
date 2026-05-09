@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - DressUp Discount Zone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/banner.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+  <link rel="stylesheet" href="assets/css/shop.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">&#128087;</span>
+        DressUp Discount Zone
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="active">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <div class="search-wrapper">
+          <input type="text" placeholder="Search products..." aria-label="Search products">
+          <button class="search-btn" aria-label="Toggle search">&#128269;</button>
+        </div>
+        <a href="cart.html" class="cart-btn" aria-label="Shopping cart">
+          &#128722;
+          <span class="cart-badge">0</span>
+        </a>
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="shop-header">
+    <h1>Our Collection</h1>
+    <p>Discover amazing deals on fashion for everyone</p>
+    <div class="shop-search">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" id="shop-search" placeholder="Search products..." aria-label="Search products">
+    </div>
+  </div>
+
+  <div class="shop-container">
+    <aside class="sidebar">
+      <h3>Filters</h3>
+      <div class="filter-group">
+        <h4>Category</h4>
+        <label><input type="checkbox" name="category" value="women"> Women</label>
+        <label><input type="checkbox" name="category" value="men"> Men</label>
+        <label><input type="checkbox" name="category" value="kids"> Kids</label>
+      </div>
+      <div class="filter-group">
+        <h4>Price Range</h4>
+        <input type="range" id="price-range" min="0" max="5000" value="5000" step="100">
+        <div class="price-range-labels">
+          <span>Rs. 0</span>
+          <span id="price-value">Rs. 5,000</span>
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>Sort By</h4>
+        <select id="sort-select">
+          <option value="default">Default</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="newest">Newest First</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </aside>
+    <div class="shop-products" id="shop-grid"></div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>&#128087; DressUp Discount Zone</h4>
+        <p>Style More, Spend Less. Your one-stop shop for affordable fashion for the whole family.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="shop.html?category=women">Women</a></li>
+          <li><a href="shop.html?category=men">Men</a></li>
+          <li><a href="shop.html?category=kids">Kids</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">&#9737;</a>
+          <a href="#" aria-label="Twitter">&#120143;</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 DressUp Discount Zone. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/filter.js"></script>
+</body>
+</html>

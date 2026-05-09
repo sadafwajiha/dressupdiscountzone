@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - DressUp Discount Zone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/cart.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">&#128087;</span>
+        DressUp Discount Zone
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="cart-container">
+    <h1 class="section-title">Checkout</h1>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px;">
+      <div class="checkout-form">
+        <h3>Shipping Information</h3>
+        <form id="checkout-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="cust-name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="cust-phone" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="cust-email" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Shipping Address</label>
+            <textarea id="cust-address" class="form-control" required rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select id="cust-payment" class="form-control">
+              <option value="COD">Cash on Delivery (COD)</option>
+              <option value="Easypaisa">Easypaisa</option>
+              <option value="JazzCash">JazzCash</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary checkout-btn">Place Order</button>
+        </form>
+      </div>
+      
+      <div class="order-summary-box">
+        <h3>Order Summary</h3>
+        <div id="checkout-items" style="margin: 20px 0;"></div>
+        <div class="summary-total" id="checkout-total">Total: Rs. 0</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const cart = JSON.parse(localStorage.getItem("dressup_cart")) || [];
+      const itemsList = document.getElementById("checkout-items");
+      let total = 0;
+      
+      if (cart.length === 0) {
+        window.location.href = 'shop.html';
+        return;
+      }
+
+      cart.forEach(item => {
+        const div = document.createElement("div");
+        div.style.display = "flex";
+        div.style.justifyContent = "space-between";
+        div.style.marginBottom = "10px";
+        div.innerHTML = `<span>${item.name} x ${item.quantity}</span> <span>Rs. ${(item.price * item.quantity).toLocaleString()}</span>`;
+        itemsList.appendChild(div);
+        total += item.price * item.quantity;
+      });
+      
+      document.getElementById("checkout-total").textContent = "Total: Rs. " + total.toLocaleString();
+
+      // Handle Form Submission
+      const checkoutForm = document.getElementById("checkout-form");
+      checkoutForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        
+        const orderData = {
+          customer_name: document.getElementById("cust-name").value,
+          phone: document.getElementById("cust-phone").value,
+          email: document.getElementById("cust-email").value,
+          address: document.getElementById("cust-address").value,
+          payment_method: document.getElementById("cust-payment").value,
+          items: cart,
+          total_amount: total
+        };
+
+        try {
+          const apiBase = window.location.protocol === 'file:'
+            ? 'http://localhost:5000'
+            : window.location.origin;
+
+          const response = await fetch(`${apiBase}/api/orders`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(orderData)
+          });
+
+          if (response.ok) {
+            alert('🎉 Order Placed Successfully!');
+            clearCart();
+            window.location.href = 'index.html';
+          } else {
+            const error = await response.json();
+            alert('Error: ' + error.error);
+          }
+        } catch (err) {
+          console.error(err);
+          alert('Could not connect to server. Make sure backend is running.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

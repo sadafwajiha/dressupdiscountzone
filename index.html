@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DressUp Discount Zone - Style More, Spend Less</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/banner.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">&#128087;</span>
+        DressUp Discount Zone
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <div class="search-wrapper">
+          <input type="text" placeholder="Search products..." aria-label="Search products">
+          <button class="search-btn" aria-label="Toggle search">&#128269;</button>
+        </div>
+        <a href="cart.html" class="cart-btn" aria-label="Shopping cart">
+          &#128722;
+          <span class="cart-badge">0</span>
+        </a>
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <img src="assets/images/Banner.PNG" alt="DressUp Discount Zone Banner">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1>DressUp Discount Zone</h1>
+        <p>Style More, Spend Less</p>
+        <a href="shop.html" class="btn-primary">Shop Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories-section">
+    <h2 class="section-title">Shop by Category</h2>
+    <p class="section-subtitle">Find what you love</p>
+    <div class="categories-grid">
+      <a href="shop.html?category=women" class="category-card women"><h3>Women</h3></a>
+      <a href="shop.html?category=men" class="category-card men"><h3>Men</h3></a>
+      <a href="shop.html?category=kids" class="category-card kids"><h3>Kids</h3></a>
+      <a href="shop.html?category=sale" class="category-card sale"><h3>Sale</h3></a>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured-section">
+    <h2 class="section-title">Featured Products</h2>
+    <p class="section-subtitle">Handpicked deals just for you</p>
+    <div class="products-grid" id="featured-grid"></div>
+  </section>
+
+  <!-- Promo Strip -->
+  <div class="promo-strip">
+    <div class="marquee">
+      &#127873; FREE SHIPPING on orders above Rs. 2,000 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+      &#128293; Up to 50% OFF on selected items &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+      &#128666; Cash on Delivery available nationwide &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+      &#127873; FREE SHIPPING on orders above Rs. 2,000 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+      &#128293; Up to 50% OFF on selected items &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+      &#128666; Cash on Delivery available nationwide
+    </div>
+  </div>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <h2>Stay in the Loop</h2>
+    <p>Subscribe to get exclusive deals and updates</p>
+    <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+      <input type="email" id="newsletter-email" placeholder="Enter your email" required aria-label="Email for newsletter">
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>&#128087; DressUp Discount Zone</h4>
+        <p>Your one-stop destination for affordable fashion. Style more, spend less with our curated collection of clothing for the whole family.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="shop.html?category=women">Women</a></li>
+          <li><a href="shop.html?category=men">Men</a></li>
+          <li><a href="shop.html?category=kids">Kids</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">in</a>
+          <a href="#" aria-label="Twitter">tw</a>
+          <a href="#" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 DressUp Discount Zone. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      renderFeaturedProducts();
+    });
+  </script>
+</body>
+</html>

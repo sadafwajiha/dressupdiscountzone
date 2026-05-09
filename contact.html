@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - DressUp Discount Zone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/banner.css">
+  <style>
+    .contact-container { max-width:1100px; margin:3rem auto; padding:0 2rem; display:grid; grid-template-columns: 1fr 360px; gap:2rem; }
+    .contact-form { background: var(--card-bg); padding:2rem; border-radius:12px; box-shadow:var(--shadow); }
+    .contact-form h2 { margin-bottom:1rem; }
+    .form-group { display:flex; flex-direction:column; gap:0.4rem; margin-bottom:0.8rem; }
+    .form-group input, .form-group textarea { padding:0.8rem 1rem; border:2px solid #eee; border-radius:8px; font-size:0.95rem; }
+    .contact-info { background: var(--card-bg); padding:1.5rem; border-radius:12px; box-shadow:var(--shadow); }
+    .contact-info h3 { margin-bottom:0.6rem; }
+    .map-placeholder { width:100%; height:auto; background:#f3f3f3; border-radius:8px; color:#999; margin-top:0.8rem; padding:0; }
+    .map-placeholder iframe { width:100%; height:200px; border:0; border-radius:8px; display:block; }
+    .btn-primary { display:inline-block; background:var(--primary); color:var(--text-light); padding:0.8rem 1.6rem; border-radius:50px; font-weight:600; }
+    @media (max-width: 900px) { .contact-container { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">&#128087;</span>
+        DressUp Discount Zone
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <div class="search-wrapper">
+          <input type="text" placeholder="Search products..." aria-label="Search products">
+          <button class="search-btn" aria-label="Toggle search">&#128269;</button>
+        </div>
+        <a href="cart.html" class="cart-btn" aria-label="Shopping cart">
+          &#128722;
+          <span class="cart-badge">0</span>
+        </a>
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <section class="hero-banner">
+    <img src="assets/images/Banner.PNG" alt="DressUp Discount Zone Banner">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1>Contact Us</h1>
+        <p>We're here to help — reach out with any questions.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-content">
+    <div class="contact-container">
+      <div class="contact-form">
+        <h2>Get in Touch</h2>
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+      </div>
+
+      <aside class="contact-info">
+        <h3>Contact Details</h3>
+        <p><strong>Address:</strong><br>Lalokhait Karachi, Pakistan</p>
+        <p><strong>Phone:</strong><br>0336-2258374 , 0315-2730262</p>
+        <p><strong>Email:</strong><br>sadafwajiha250@gmail.com</p>
+
+        <h3 style="margin-top:1rem">Our Location</h3>
+        <div class="map-placeholder">
+          <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=74.3500%2C31.5150%2C74.3650%2C31.5250&layer=mapnik&marker=31.5204%2C74.3587" title="DressUp Discount Zone location"></iframe>
+          <p style="font-size:0.9rem;margin-top:0.5rem;text-align:center;color:#666;"><a href="https://www.openstreetmap.org/?mlat=31.5204&mlon=74.3587#map=15/31.5204/74.3587" target="_blank" rel="noopener">View larger map on OpenStreetMap</a></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>&#128087; DressUp Discount Zone</h4>
+        <p>Your one-stop destination for affordable fashion. Style more, spend less with our curated collection of clothing for the whole family.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="shop.html?category=women">Women</a></li>
+          <li><a href="shop.html?category=men">Men</a></li>
+          <li><a href="shop.html?category=kids">Kids</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">in</a>
+          <a href="#" aria-label="Twitter">tw</a>
+          <a href="#" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 DressUp Discount Zone. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const message = document.getElementById('message').value;
+
+      try {
+        const response = await fetch('http://localhost:5000/api/contacts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, phone, message })
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+          alert('✅ Thanks! Your message has been received. We will contact you soon.');
+          this.reset();
+        } else {
+          alert('❌ Error: ' + (data.error || 'Failed to send message'));
+        }
+      } catch (err) {
+        console.error('Error:', err);
+        alert('❌ Error sending message. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login - DressUp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    body { background: var(--light); display: flex; align-items: center; justify-content: center; height: 100vh; }
+    .login-box { background: white; padding: 40px; border-radius: 15px; box-shadow: var(--shadow); width: 100%; max-width: 400px; text-align: center; }
+    .login-box h2 { font-family: 'Playfair Display', serif; margin-bottom: 20px; color: var(--dark); }
+    .form-group { margin-bottom: 20px; text-align: left; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+    .form-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+    .error-msg { color: #dc3545; font-size: 0.9rem; margin-top: 10px; display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <div style="font-size: 3rem; margin-bottom: 10px;">&#128274;</div>
+    <h2>Admin Login</h2>
+    <form id="login-form">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="username" required placeholder="Enter username">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" required placeholder="Enter password">
+      </div>
+      <button type="submit" class="btn-primary" style="width: 100%;">Login to Dashboard</button>
+      <div id="error-msg" class="error-msg">Invalid username or password!</div>
+    </form>
+  </div>
+
+  <script>
+    // Check if already logged in
+    if (localStorage.getItem('adminToken')) {
+      window.location.href = 'admin.html';
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const u = document.getElementById('username').value;
+      const p = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('http://localhost:5000/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: u, password: p })
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+          localStorage.setItem('adminToken', data.token);
+          window.location.href = 'admin.html';
+        } else {
+          document.getElementById('error-msg').style.display = 'block';
+        }
+      } catch (err) {
+        alert('Server connection error!');
+      }
+    });
+  </script>
+</body>
+</html>

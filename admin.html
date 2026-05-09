@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - DressUp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .admin-container { max-width: 1200px; margin: 40px auto; padding: 20px; display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+    .admin-panel { background: white; padding: 30px; border-radius: 15px; box-shadow: var(--shadow); }
+    .admin-panel h2 { margin-bottom: 20px; font-family: 'Poppins', sans-serif; }
+    
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: 500; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+    
+    .product-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .orders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 25px; }
+    .admin-product-card { background: white; padding: 20px; border-radius: 12px; border: 1px solid #e0e0e0; transition: all 0.3s ease; display: flex; flex-direction: column; gap: 10px; }
+    .admin-product-card:hover { border-color: var(--primary); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+    .admin-product-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
+    .admin-product-info { flex: 1; }
+    .admin-product-info h4 { margin: 0 0 5px 0; font-size: 1.2rem; color: var(--dark); }
+    .btn-danger { background: #dc3545; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+    .btn-danger:hover { background: #c82333; transform: translateY(-2px); }
+    .navbar a { color: white !important; text-decoration: none; }
+    .navbar a:focus, .navbar a:active, .navbar a:hover, .navbar a:visited { color: white !important; background: transparent !important; outline: none !important; }
+  </style>
+</head>
+<body style="background: #f4f7f6;">
+
+  <nav class="navbar" style="background: var(--dark); color: white; padding: 4px 0;">
+    <div class="nav-container" style="display:flex; justify-content:space-between; align-items: center; width:100%; min-height: 40px;">
+      <a href="index.html" class="nav-logo" style="color:white;">&#128087; DressUp Admin Panel</a>
+      
+      <div style="display: flex; gap: 18px; align-items: center;">
+        <a href="#" id="btn-add-product" onclick="showSection('add-product')" style="color:white; text-decoration:none;">+ Add New</a>
+        <a href="#" id="btn-manage-products" onclick="showSection('products')" style="color:white; text-decoration:none;">Manage Products</a>
+        <a href="#" id="btn-manage-orders" onclick="showSection('orders')" style="color:white; text-decoration:none;">Manage Orders</a>
+        <a href="#" id="btn-manage-contacts" onclick="showSection('contacts')" style="color:white; text-decoration:none;">Manage Contacts</a>
+      </div>
+
+      <button onclick="logout()" class="btn-danger" style="background:#dc3545; color:white; border:none; padding:8px 15px; border-radius:5px; cursor:pointer;">Logout</button>
+    </div>
+  </nav>
+
+  <style>
+    .admin-container-full { max-width: 1200px; margin: 10px auto; padding: 20px; }
+  </style>
+
+  <div class="admin-container-full">
+    <!-- MAIN CONTENT -->
+    <!-- ADD PRODUCT SECTION -->
+    <div id="add-product-section" style="display: none;">
+      <div class="admin-panel" style="max-width: 600px; margin: 0 auto;">
+        <h2>Add New Product</h2>
+        <form id="add-product-form">
+          <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="p-name" required>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="p-category">
+              <option value="women">Women</option>
+              <option value="men">Men</option>
+              <option value="kids">Kids</option>
+              <option value="sale">Sale</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Price (Rs.)</label>
+            <input type="number" id="p-price" required>
+          </div>
+          <div class="form-group">
+            <label>Original Price (Rs.)</label>
+            <input type="number" id="p-original-price">
+          </div>
+          <div class="form-group">
+            <label>Discount (%)</label>
+            <input type="number" id="p-discount" value="0">
+          </div>
+          <div class="form-group">
+            <label>Sizes (Comma separated, e.g. S, M, L)</label>
+            <input type="text" id="p-sizes" value="S, M, L, XL">
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="p-desc" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Product Image</label>
+            <input type="file" id="p-image" accept="image/*" required>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%">Upload Product</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- EDIT PRODUCT SECTION -->
+    <div id="edit-product-section" style="display: none;">
+      <div class="admin-panel" style="max-width: 600px; margin: 0 auto;">
+        <h2>Edit Product</h2>
+        <form id="edit-product-form">
+          <input type="hidden" id="edit-p-id">
+          <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="edit-p-name" required>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="edit-p-category">
+              <option value="women">Women</option>
+              <option value="men">Men</option>
+              <option value="kids">Kids</option>
+              <option value="sale">Sale</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Price (Rs.)</label>
+            <input type="number" id="edit-p-price" required>
+          </div>
+          <div class="form-group">
+            <label>Original Price (Rs.)</label>
+            <input type="number" id="edit-p-original-price">
+          </div>
+          <div class="form-group">
+            <label>Discount (%)</label>
+            <input type="number" id="edit-p-discount" value="0">
+          </div>
+          <div class="form-group">
+            <label>Sizes (Comma separated)</label>
+            <input type="text" id="edit-p-sizes">
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="edit-p-desc" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Product Image (Leave empty to keep current)</label>
+            <input type="file" id="edit-p-image" accept="image/*">
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn-primary" style="flex: 1;">Save Changes</button>
+            <button type="button" onclick="showSection('products')" class="btn-danger" style="flex: 1; background: #6c757d;">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MANAGE PRODUCTS SECTION -->
+    <div id="products-list-section">
+      <div class="admin-panel">
+        <h2>Manage Products</h2>
+        <div class="product-list" id="admin-product-list">
+          <p>Loading products...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDERS SECTION (Hidden by default) -->
+    <div id="orders-section" style="display: none; grid-column: span 1;">
+      <div class="admin-panel" style="width: 100%;">
+        <h2>Customer Orders</h2>
+        <div id="admin-orders-list" class="orders-grid">
+          <p>Loading orders...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACTS SECTION (Hidden by default) -->
+    <div id="contacts-section" style="display: none;">
+      <div class="admin-panel" style="width: 100%;">
+        <h2>Customer Messages</h2>
+        <div id="admin-contacts-list" style="display: grid; gap: 20px;">
+          <p>Loading messages...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

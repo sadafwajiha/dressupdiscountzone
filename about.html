@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - DressUp Discount Zone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/banner.css">
+  <style>
+    .about-intro { max-width: 1100px; margin: 3rem auto; padding: 0 2rem; }
+    .about-intro p { color: #555; line-height: 1.8; margin-bottom: 1rem; }
+    .mission-vision { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width:1100px; margin:2rem auto; padding:0 2rem; }
+    .mission-card { background: var(--card-bg); padding:1.5rem; border-radius:12px; box-shadow:var(--shadow); }
+    @media (max-width: 768px) { .mission-vision { grid-template-columns: 1fr; } }
+    @media (max-width: 576px) { }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">&#128087;</span>
+        DressUp Discount Zone
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <div class="search-wrapper">
+          <input type="text" placeholder="Search products..." aria-label="Search products">
+          <button class="search-btn" aria-label="Toggle search">&#128269;</button>
+        </div>
+        <a href="cart.html" class="cart-btn" aria-label="Shopping cart">
+          &#128722;
+          <span class="cart-badge">0</span>
+        </a>
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <section class="hero-banner">
+    <img src="assets/images/Banner.PNG" alt="DressUp Discount Zone Banner">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1>About Us</h1>
+        <p>Style More, Spend Less — our story and mission.</p>
+        <a href="shop.html" class="btn-primary">Shop Now</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-content">
+    <section class="about-intro">
+      <h2 class="section-title">Our Story</h2>
+      <p>DressUp Discount Zone started with a simple idea: make stylish, quality clothing accessible to everyone. We curate collections for women, men and kids with a focus on value and fit. Over the years we've grown from a small local shop to an online store that serves customers nationwide — while keeping the same attention to detail and customer-first approach.</p>
+      <p>We believe fashion should be fun, affordable, and inclusive. From seasonal trends to wardrobe staples, our team works with trusted suppliers to bring you great product choices at the right price.</p>
+    </section>
+
+    <section class="mission-vision">
+      <div class="mission-card">
+        <h3>Our Mission</h3>
+        <p>To provide affordable, on-trend clothing without compromising on quality — helping customers express themselves confidently every day.</p>
+      </div>
+      <div class="mission-card">
+        <h3>Our Vision</h3>
+        <p>To be the most-loved discount fashion destination in the region, known for value, trust, and delightful shopping experiences.</p>
+      </div>
+    </section>
+
+    <section class="about-intro">
+      <a href="shop.html" class="btn-primary">Browse Collections</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>&#128087; DressUp Discount Zone</h4>
+        <p>Your one-stop destination for affordable fashion. Style more, spend less with our curated collection of clothing for the whole family.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="shop.html?category=women">Women</a></li>
+          <li><a href="shop.html?category=men">Men</a></li>
+          <li><a href="shop.html?category=kids">Kids</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">in</a>
+          <a href="#" aria-label="Twitter">tw</a>
+          <a href="#" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 DressUp Discount Zone. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

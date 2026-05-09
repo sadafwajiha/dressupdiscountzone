@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Detail - DressUp Discount Zone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/banner.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">&#128087;</span>
+        DressUp Discount Zone
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <div class="search-wrapper">
+          <input type="text" placeholder="Search products..." aria-label="Search products">
+          <button class="search-btn" aria-label="Toggle search">&#128269;</button>
+        </div>
+        <a href="cart.html" class="cart-btn" aria-label="Shopping cart">
+          &#128722;
+          <span class="cart-badge">0</span>
+        </a>
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="product-detail-container" id="product-detail"></div>
+
+  <div class="related-products">
+    <h2>You May Also Like</h2>
+    <div class="related-grid" id="related-grid"></div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>&#128087; DressUp Discount Zone</h4>
+        <p>Style More, Spend Less. Your one-stop shop for affordable fashion for the whole family.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="shop.html?category=women">Women</a></li>
+          <li><a href="shop.html?category=men">Men</a></li>
+          <li><a href="shop.html?category=kids">Kids</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">&#9737;</a>
+          <a href="#" aria-label="Twitter">&#120143;</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 DressUp Discount Zone. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var params = new URLSearchParams(window.location.search);
+    var productId = parseInt(params.get("id"));
+    var product = products.find(function (p) { return p.id === productId; });
+    var container = document.getElementById("product-detail");
+
+    if (!product) {
+      container.innerHTML = '<div style="text-align:center;padding:4rem;grid-column:1/-1"><h2>Product not found</h2><p><a href="shop.html" style="color:var(--primary)">Back to Shop</a></p></div>';
+      return;
+    }
+
+    document.title = product.name + " - DressUp Discount Zone";
+    var selectedSize = product.sizes[0];
+    var quantity = 1;
+
+    container.innerHTML =
+      '<div class="product-detail-image"><img src="' + product.image + '" alt="' + product.name + '"></div>' +
+      '<div class="product-detail-info">' +
+        '<h1>' + product.name + '</h1>' +
+        '<div class="detail-rating">' + renderStars(product.rating) + '</div>' +
+        '<div class="detail-price">' +
+          '<span class="current">' + formatPrice(product.price) + '</span>' +
+          '<span class="original">' + formatPrice(product.originalPrice) + '</span>' +
+          '<span class="discount-tag">-' + product.discount + '% OFF</span>' +
+        '</div>' +
+        '<div class="size-selector"><h4>Select Size</h4><div class="size-options" id="size-options"></div></div>' +
+        '<div class="quantity-selector"><h4>Quantity</h4>' +
+          '<div class="qty-controls">' +
+            '<button id="qty-minus">-</button>' +
+            '<input type="number" id="qty-input" value="1" min="1" max="10" readonly>' +
+            '<button id="qty-plus">+</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="detail-actions">' +
+          '<button class="btn-primary" id="add-to-cart-detail">Add to Cart</button>' +
+          '<button class="btn-secondary" id="buy-now-detail">Buy Now</button>' +
+        '</div>' +
+        '<div class="product-description"><h3>Description</h3><p>' + product.description + '</p></div>' +
+        '<div class="reviews-section"><h3>Customer Reviews</h3>' +
+          '<div class="review-card"><div class="review-header"><span class="reviewer-name">Ayesha K.</span><span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div><p>Amazing quality! The fabric is so soft and the color is exactly as shown. Will definitely order again.</p></div>' +
+          '<div class="review-card"><div class="review-header"><span class="reviewer-name">Ahmed R.</span><span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span></div><p>Great value for money. Delivery was fast and packaging was neat. Highly recommended!</p></div>' +
+          '<div class="review-card"><div class="review-header"><span class="reviewer-name">Fatima S.</span><span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div><p>Perfect fit and beautiful design. My family loved it. Best discount store online!</p></div>' +
+        '</div>' +
+      '</div>';
+
+    var sizeOptions = document.getElementById("size-options");
+    product.sizes.forEach(function (size, i) {
+      var btn = document.createElement("button");
+      btn.textContent = size;
+      if (i === 0) btn.classList.add("active");
+      btn.addEventListener("click", function () {
+        sizeOptions.querySelectorAll("button").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        selectedSize = size;
+      });
+      sizeOptions.appendChild(btn);
+    });
+
+    document.getElementById("qty-minus").addEventListener("click", function () {
+      if (quantity > 1) { quantity--; document.getElementById("qty-input").value = quantity; }
+    });
+    document.getElementById("qty-plus").addEventListener("click", function () {
+      if (quantity < 10) { quantity++; document.getElementById("qty-input").value = quantity; }
+    });
+
+    document.getElementById("add-to-cart-detail").addEventListener("click", function () {
+      addToCart({
+        id: "product_" + product.id,
+        name: product.name,
+        price: product.price,
+        originalPrice: product.originalPrice,
+        size: selectedSize,
+        quantity: quantity,
+        image: product.image
+      });
+    });
+
+    document.getElementById("buy-now-detail").addEventListener("click", function () {
+      addToCart({
+        id: "product_" + product.id,
+        name: product.name,
+        price: product.price,
+        originalPrice: product.originalPrice,
+        size: selectedSize,
+        quantity: quantity,
+        image: product.image
+      });
+      window.location.href = "cart.html";
+    });
+
+    var relatedGrid = document.getElementById("related-grid");
+    var related = products.filter(function (p) { return p.category === product.category && p.id !== product.id; }).slice(0, 4);
+    related.forEach(function (p) { relatedGrid.appendChild(createProductCard(p)); });
+  });
+  </script>
+</body>
+</html>
